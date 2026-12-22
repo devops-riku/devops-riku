@@ -364,19 +364,19 @@ def terminal(p, mode, s, commits, phone=False):
         else:
             line([(f"  {k:<14}", p["pink"]), (v, p["fg"])])
     y += 8
-    line(prompt("git log --oneline --hall-of-fame", p) if not phone else prompt("git log --hall-of-fame", p))
-    fame = ["Ud", "Task 9 corrects a comment that disagrees with its own code",
-            "Skeletons in the shape of each page's content", "fix: let Pomi start and run on iOS", "Revert"]
-    for m in fame:
-        t = when(commits, m)
-        if not t:
-            continue
-        msg = m if len(m) <= (40 if phone else 62) else m[:(37 if phone else 59)] + "..."
+    line(prompt("./pentest --scope=authorized --report", p) if not phone else prompt("./pentest --report", p))
+    findings = [("CRIT", p["red"], "admin panel at /admin, login admin:admin", "fixed"),
+                ("HIGH", p["red"], "JWT signed with the secret 'secret'", "fixed"),
+                ("MED", p["gold"], "CORS: * (we trust everyone here)", "fixed"),
+                ("LOW", p["gold"], "stack trace leaks my sleep schedule", "wontfix"),
+                ("INFO", p["mut"], "port 22 open. so is my calendar.", "accepted"),
+                ("PASS", p["green"], "rules of engagement: signed before scan", "always")]
+    for sev, c, msg, status in findings:
         if phone:
-            line([("  " + msg, p["fg"])], size=12, gap=17)
-            line([(f"    {t}", p["mut"])], size=11.5, gap=21)
+            line([(f"  [{sev:<4}] ", c), (status, p["mut"])], size=12, gap=17)
+            line([("    " + msg, p["fg"])], size=12, gap=21)
         else:
-            line([("  " + msg.ljust(72), p["fg"]), (t.rjust(8), p["mut"])], size=14)
+            line([(f"  [{sev:<4}] ", c), (msg.ljust(56), p["fg"]), (status.rjust(10), p["mut"])], size=14)
     y += 8
     line(prompt("./healthcheck --prod", p))
     hc = [("api", "200 OK", p["green"]), ("tests", "passing (the ones that exist)", p["green"]),
