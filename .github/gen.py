@@ -208,6 +208,16 @@ PROJECTS = [
          rows=[("captures", "countdown sequences, 2-4 photo strips"), ("edits", "filters, color wheel, 10+ fonts"),
                ("stack", "Svelte · glfx.js")],
          foot="public repo · click to open →"),
+    dict(key="kawaiiqr", repo="web-qr-generator", name="Kawaii QR", link=None,
+         tag="QR codes, short links and scan analytics.",
+         rows=[("makes", "static + dynamic QR, GIF, halftone"), ("tracks", "scans, short links, custom domains"),
+               ("stack", "FastAPI · React 19 · Celery")],
+         foot="private repo · scan responsibly"),
+    dict(key="superuser", repo="super-user", name="Super User", link=None,
+         tag="One admin console for many apps. sudo, but a UI.",
+         rows=[("manages", "settings, secrets, users, tenants"), ("safety", "preview, history, one-click rollback"),
+               ("stack", "TypeScript · Postgres · OIDC")],
+         foot="private repo · never holds your apps' tokens"),
     dict(key="pomi", repo="pomi", name="Pomi", link=None,
          tag="Pocket Money Intelligence. Finance app with feelings.",
          rows=[("tracks", "budgets, spending, savings"), ("chat", "her face follows her mood"),
@@ -222,7 +232,8 @@ def card(p, s, pr):
     b += f'<rect x="1" y="1" width="5" height="{h - 2}" rx="2" fill="{p["pink"]}"/>'
     b += f'<text x="24" y="38" font-size="21" font-weight="800" fill="{p["fg"]}">{esc(pr["name"])}</text>'
     cnt = s["repo"].get(pr["repo"], 0)
-    b += f'<text x="{w - 20}" y="37" text-anchor="end" font-size="12.5" fill="{p["mut"]}">{n(cnt)} commits</text>'
+    label = f"{n(cnt)} commits" if cnt >= 10 else "fresh build"
+    b += f'<text x="{w - 20}" y="37" text-anchor="end" font-size="12.5" fill="{p["mut"]}">{label}</text>'
     b += f'<text x="24" y="62" font-size="13" fill="{p["mut"]}">{esc(pr["tag"])}</text>'
     for i, (k, v) in enumerate(pr["rows"]):
         y = 96 + i * 24
