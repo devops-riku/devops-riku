@@ -1,0 +1,33 @@
+name: refresh profile
+on:
+  schedule: [{ cron: "0 16 * * *" }]   # midnight in Manila, peak commit hour
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip without a token
+        id: t
+        env: { GH_TOKEN: "${{ secrets.PROFILE_TOKEN }}" }
+        run: '[ -n "$GH_TOKEN" ] && echo ok=1 >> "$GITHUB_OUTPUT" || echo "::warning::Add a PROFILE_TOKEN secret (classic PAT, repo scope) to refresh stats."'
+      - uses: actions/setup-python@v5
+        if: steps.t.outputs.ok
+        with: { python-version: "3.12" }
+      - name: Draw
+        if: steps.t.outputs.ok
+        env: { GH_TOKEN: "${{ secrets.PROFILE_TOKEN }}" }
+        run: |
+          pip install -q pillow
+          mkdir -p data
+          python .github/gen.py --fetch
+      - name: Commit
+        if: steps.t.outputs.ok
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Up"
+          git push
