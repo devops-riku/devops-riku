@@ -441,6 +441,93 @@ def security(p, phone=False):
     return svg(w, h, b)
 
 
+# ---------------------------------------------------------------- dependencies
+DEPS = [
+    ("languages", [("Python", "^3.12"), ("TypeScript", "^5"), ("Dart", "^3"), ("Rust", "^1"), ("SQL", "*")]),
+    ("backend", [("FastAPI", "*"), ("Celery", "*"), ("PostgreSQL", "^17"), ("Redis", "^8")]),
+    ("frontend", [("React", "^19"), ("Svelte", "*"), ("Vite", "*"), ("Tailwind", "^4")]),
+    ("mobile", [("Flutter", "*"), ("Capacitor", "*")]),
+    ("infra", [("Docker", "*"), ("GitHub Actions", "*"), ("nginx", "*"), ("Caddy", "*"), ("Linux", "*")]),
+    ("security", [("OIDC", "*"), ("ZITADEL", "*"), ("Burp Suite", "*"), ("TLS", "1.3")]),
+    ("ai", [("Claude Code", "*"), ("MCP", "*")]),
+]
+
+
+def name_w(t):
+    return sum(9.0 if c.isupper() else 4.0 if c in " il.|" else 7.2 for c in t)
+
+
+def chip(p, x, y, name, ver, stroke=None, dashed=False, strike=False, vcol=None):
+    nw, vw = name_w(name), len(ver) * 7.3
+    w = nw + vw + 30
+    dash = ' stroke-dasharray="4 3"' if dashed else ""
+    out = (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="28" rx="7" fill="{p["bg"]}" '
+           f'stroke="{stroke or p["line"]}"{dash}/>')
+    out += text(x + 11, y + 19, name, p["mut"] if strike else p["fg"], 13, 600)
+    if strike:
+        out += f'<path d="M{x + 9:.1f} {y + 14.5}H{x + 13 + nw:.1f}" stroke="{p["mut"]}" stroke-width="1.3"/>'
+    out += f'<path d="M{x + nw + 17:.1f} {y + 7}V{y + 21}" stroke="{p["line"]}"/>'
+    out += text(x + nw + 23, y + 19, ver, vcol or p["mut"], 12, 500, mono=True)
+    return out, w
+
+
+def dependencies(p, s, phone=False):
+    w = 420 if phone else 846
+    pad = 16 if phone else 24
+    lab_w = 0 if phone else 100
+    b, y = "", 66
+    for cat, items in DEPS:
+        x0 = pad + lab_w
+        if phone:
+            b += text(pad, y + 4, cat.upper(), p["mut"], 10.5, 700, extra=' letter-spacing="1"')
+            y += 12
+        else:
+            b += text(pad, y + 19, cat, p["mut"], 13, 600)
+        x = x0
+        for name, ver in items:
+            nw = name_w(name) + len(ver) * 7.3 + 30
+            if x + nw > w - pad:
+                x, y = x0, y + 36
+            c, cw = chip(p, x, y, name, ver)
+            b += c
+            x += cw + 8
+        y += 44 if not phone else 46
+    # devDependencies
+    b += f'<path d="M{pad} {y + .5}H{w - pad}" stroke="{p["line"]}" stroke-dasharray="3 4"/>'
+    y += 20
+    if phone:
+        b += text(pad, y + 4, "DEVDEPENDENCIES", p["mut"], 10.5, 700, extra=' letter-spacing="1"')
+        y += 12
+    else:
+        b += text(pad, y + 19, "dev", p["mut"], 13, 600)
+    x = pad + lab_w
+    c, cw = chip(p, x, y, "coffee", "critical", stroke=p["red"], vcol=p["red"])
+    b += c
+    x += cw + 8
+    if phone:
+        x, y = pad, y + 36
+    c, cw = chip(p, x, y, "sleep", "optional, never installed", dashed=True, strike=True)
+    b += c
+    y += 58
+    cmd = "git commit -m 'Up' && git push"
+    if phone:
+        b += text(pad, y, "$ npm run deploy", p["mut"], 12, 500, mono=True)
+        b += text(pad, y + 20, cmd, p["fg"], 12, 500, mono=True)
+        b += text(pad, y + 40, f"# {s['lazy']} commits named Update, Up or Ud", p["mut"], 11.5, 400, mono=True)
+        y += 56
+    else:
+        b += text(pad, y, "deploy", p["mut"], 13, 600)
+        b += (f'<text x="{pad + lab_w}" y="{y}" font-size="13" font-family="{MONO}" xml:space="preserve">'
+              f'<tspan fill="{p["pink"]}">$ </tspan><tspan fill="{p["fg"]}">{esc(cmd)}</tspan>'
+              f'<tspan fill="{p["mut"]}">   # {s["lazy"]} commits named Update, Up or Ud</tspan></text>')
+        y += 22
+    h = int(y + 14)
+    head = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{p["panel"]}" stroke="{p["line"]}"/>'
+            + text(pad, 34, "Dependencies", p["fg"], 17, 700)
+            + text(w - pad, 34, "riku@3.0.0 · 0 vulnerabilities", p["mut"], 12 if phone else 13, 400, "end"))
+    return svg(w, h, head + b)
+
+
 # ---------------------------------------------------------------- README
 def readme(s, commits):
     year = [c for c in commits if c[1].year == dt.datetime.now(TZ).year] or commits
@@ -473,27 +560,7 @@ def readme(s, commits):
 > [!IMPORTANT]
 > Every scan runs with written authorization and a signed scope. Pentesting without permission is just a crime with extra steps.
 
-### Dependencies
-
-```jsonc
-{{
-  "name": "riku",
-  "version": "3.0.0",                  // Software Engineer III
-  "dependencies": {{
-    "python": "^3.12", "typescript": "^5", "dart": "^3", "rust": "^1",
-    "fastapi": "*", "react": "^19", "svelte": "*", "flutter": "*",
-    "docker": "*", "postgres": "^17", "redis": "^8", "nginx": "*"
-  }},
-  "devDependencies": {{
-    "coffee": "critical",               // do not remove
-    "sleep": "optional"                 // peer dependency, never installed
-  }},
-  "scripts": {{
-    "deploy": "git commit -m 'Up' && git push",   // {s['lazy']} commits named "Update", "Up" or "Ud"
-    "test": "it works on my machine"
-  }}
-}}
-```
+{pic("deps", 846, "Dependencies. Languages: Python, TypeScript, Dart, Rust, SQL. Backend: FastAPI, Celery, PostgreSQL, Redis. Frontend: React, Svelte, Vite, Tailwind. Mobile: Flutter, Capacitor. Infra: Docker, GitHub Actions, nginx, Caddy, Linux. Security: OIDC, ZITADEL, Burp Suite, TLS. AI: Claude Code, MCP. Dev dependencies: coffee (critical), sleep (optional, never installed).")}
 
 ### Changelog
 
@@ -526,6 +593,7 @@ def main():
             (OUT / f"metrics-{sfx}.svg").write_text(metrics(p, s, phone), encoding="utf8")
             (OUT / f"services-{sfx}.svg").write_text(services(p, commits, phone), encoding="utf8")
             (OUT / f"security-{sfx}.svg").write_text(security(p, phone), encoding="utf8")
+            (OUT / f"deps-{sfx}.svg").write_text(dependencies(p, s, phone), encoding="utf8")
             (OUT / f"hours-{sfx}.svg").write_text(hours_chart(p, commits, phone), encoding="utf8")
     (ROOT / "README.md").write_text(readme(s, commits), encoding="utf8")
     print({k: v for k, v in s.items() if k not in ("repo", "best_day")})

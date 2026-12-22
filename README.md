@@ -18,27 +18,7 @@
 > [!IMPORTANT]
 > Every scan runs with written authorization and a signed scope. Pentesting without permission is just a crime with extra steps.
 
-### Dependencies
-
-```jsonc
-{
-  "name": "riku",
-  "version": "3.0.0",                  // Software Engineer III
-  "dependencies": {
-    "python": "^3.12", "typescript": "^5", "dart": "^3", "rust": "^1",
-    "fastapi": "*", "react": "^19", "svelte": "*", "flutter": "*",
-    "docker": "*", "postgres": "^17", "redis": "^8", "nginx": "*"
-  },
-  "devDependencies": {
-    "coffee": "critical",               // do not remove
-    "sleep": "optional"                 // peer dependency, never installed
-  },
-  "scripts": {
-    "deploy": "git commit -m 'Up' && git push",   // 75 commits named "Update", "Up" or "Ud"
-    "test": "it works on my machine"
-  }
-}
-```
+<picture><source media="(max-width: 600px)" srcset="./assets/deps-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/deps-dark.svg?v=26122300"><img src="./assets/deps-light.svg?v=26122300" width="846" alt="Dependencies. Languages: Python, TypeScript, Dart, Rust, SQL. Backend: FastAPI, Celery, PostgreSQL, Redis. Frontend: React, Svelte, Vite, Tailwind. Mobile: Flutter, Capacitor. Infra: Docker, GitHub Actions, nginx, Caddy, Linux. Security: OIDC, ZITADEL, Burp Suite, TLS. AI: Claude Code, MCP. Dev dependencies: coffee (critical), sleep (optional, never installed)."></picture>
 
 ### Changelog
 
