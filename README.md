@@ -15,16 +15,7 @@
 
 <sub>Public: [PRISM](https://github.com/devops-riku/PRISM) · [Wuby Photobooth](https://github.com/devops-riku/web-photobooth) · [Task Queue MCP](https://github.com/devops-riku/task-queue-mcp) · [Task Queue plugin](https://github.com/devops-riku/task-queue-plugin). The rest live behind a VPN and a strongly worded README.</sub>
 
-### When I commit
-
-```mermaid
-pie showData
-    title Commits by hour, 2026 (UTC+8)
-    "00-06  should be asleep" : 320
-    "06-12  coffee loading" : 134
-    "12-18  meetings" : 206
-    "18-24  actual work" : 299
-```
+<picture><source media="(max-width: 600px)" srcset="./assets/hours-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/hours-dark.svg?v=26122300"><img src="./assets/hours-light.svg?v=26122300" width="846" alt="Commits by hour of day, 2026. Most land between midnight and 6 AM, peak at 12 AM. Quietest: 6 AM to noon."></picture>
 
 ### Security posture
 

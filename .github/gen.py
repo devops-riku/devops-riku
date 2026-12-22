@@ -349,10 +349,59 @@ def services(p, commits, phone=False):
     return svg(w, h, b)
 
 
+# ---------------------------------------------------------------- commit hours
+def hours_chart(p, commits, phone=False):
+    year = dt.datetime.now(TZ).year
+    ys = [c for c in commits if c[1].year == year] or commits
+    hc = collections.Counter(c[1].hour for c in ys)
+    vals = [hc.get(h, 0) for h in range(24)]
+    total = sum(vals) or 1
+    peak = max(range(24), key=lambda h: vals[h])
+    w = 420 if phone else 846
+    pad = 16 if phone else 24
+    top, plot_h = (118 if phone else 112), (150 if phone else 170)
+    h = top + plot_h + (58 if phone else 62)
+    b = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{p["panel"]}" stroke="{p["line"]}"/>'
+    b += text(pad, 34, "When I commit", p["fg"], 17, 700)
+    b += text(w - pad, 34, f"{year} · UTC+8 · {n(total)} commits", p["mut"], 12 if phone else 13, 400, "end")
+    zones = [("should be asleep", "asleep?"), ("coffee loading", "coffee"), ("meetings", "meetings"), ("actual work", "work")]
+    cw = (w - 2 * pad) / 24
+    base = top + plot_h
+    vmax = max(vals) or 1
+    for z, (long, short) in enumerate(zones):
+        zx = pad + z * 6 * cw
+        zs = sum(vals[z * 6:z * 6 + 6])
+        if z % 2 == 0:
+            b += f'<rect x="{zx:.1f}" y="{top - 58}" width="{6 * cw:.1f}" height="{plot_h + 58}" rx="6" fill="{p["quiet"]}" opacity=".45"/>'
+        b += text(zx + 8, top - 36, short if phone else long, p["fg"], 12.5 if phone else 14, 600)
+        b += text(zx + 8, top - 17, f"{round(100 * zs / total)}% · {n(zs)}", p["mut"], 11.5 if phone else 12.5)
+    # gridline at the peak value for scale
+    b += f'<path d="M{pad} {base + .5}H{w - pad}" stroke="{p["line"]}"/>'
+    for hr, v in enumerate(vals):
+        bh = max(2, plot_h * .86 * v / vmax)
+        x = pad + hr * cw + 1.5
+        bw = cw - 3
+        r = min(4, bw / 2)
+        y = base - bh
+        fill = p["pink"]
+        op = "1" if hr == peak else ".72"
+        b += (f'<path d="M{x:.1f} {base}V{y + r:.1f}Q{x:.1f} {y:.1f} {x + r:.1f} {y:.1f}H{x + bw - r:.1f}'
+              f'Q{x + bw:.1f} {y:.1f} {x + bw:.1f} {y + r:.1f}V{base}Z" fill="{fill}" opacity="{op}">'
+              f'<title>{hour12(hr)}: {v} commits</title></path>')
+        if hr == peak:
+            b += text(x + bw / 2, y - 8, f"{v}", p["fg"], 12.5, 700, "middle")
+    for hr in range(0, 24, 3 if not phone else 6):
+        lab = hour12(hr).replace(" AM", "a").replace(" PM", "p") if phone else hour12(hr)
+        b += text(pad + hr * cw + cw / 2, base + 20, lab, p["mut"], 11.5 if phone else 12, 400, "middle")
+    note = f"peak: {hour12(peak)}. the bugs are quieter then." if not phone else f"peak: {hour12(peak)}"
+    b += text(pad, h - 16, note, p["mut"], 12.5)
+    return svg(w, h, b)
+
+
 # ---------------------------------------------------------------- README
 def readme(s, commits):
     year = [c for c in commits if c[1].year == dt.datetime.now(TZ).year] or commits
-    q = collections.Counter(c[1].hour // 6 for c in year)
+    hc = collections.Counter(c[1].hour for c in year)
     v = "?v=" + dt.datetime.now(TZ).strftime("%y%m%d%H")
 
     def pic(name, width, alt, phone=True):
@@ -378,16 +427,7 @@ def readme(s, commits):
 
 <sub>Public: [PRISM](https://github.com/devops-riku/PRISM) · [Wuby Photobooth](https://github.com/devops-riku/web-photobooth) · [Task Queue MCP](https://github.com/devops-riku/task-queue-mcp) · [Task Queue plugin](https://github.com/devops-riku/task-queue-plugin). The rest live behind a VPN and a strongly worded README.</sub>
 
-### When I commit
-
-```mermaid
-pie showData
-    title Commits by hour, {today.year} (UTC+8)
-    "00-06  should be asleep" : {q[0]}
-    "06-12  coffee loading" : {q[1]}
-    "12-18  meetings" : {q[2]}
-    "18-24  actual work" : {q[3]}
-```
+{pic("hours", 846, "Commits by hour of day, " + str(today.year) + ". Most land between midnight and 6 AM, peak at " + hour12(max(range(24), key=lambda h: hc.get(h, 0))) + ". Quietest: 6 AM to noon.")}
 
 ### Security posture
 
@@ -454,6 +494,7 @@ def main():
             (OUT / f"hero-{sfx}.svg").write_text(hero(p, s, phone), encoding="utf8")
             (OUT / f"metrics-{sfx}.svg").write_text(metrics(p, s, phone), encoding="utf8")
             (OUT / f"services-{sfx}.svg").write_text(services(p, commits, phone), encoding="utf8")
+            (OUT / f"hours-{sfx}.svg").write_text(hours_chart(p, commits, phone), encoding="utf8")
     (ROOT / "README.md").write_text(readme(s, commits), encoding="utf8")
     print({k: v for k, v in s.items() if k not in ("repo", "best_day")})
 
