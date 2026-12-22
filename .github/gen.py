@@ -365,7 +365,7 @@ def terminal(p, mode, s, commits, phone=False):
             line([(f"  {k:<14}", p["pink"]), (v, p["fg"])])
     y += 8
     line(prompt("git log --oneline --hall-of-fame", p) if not phone else prompt("git log --hall-of-fame", p))
-    fame = ["Ud", "Theme switch: the sun sets and the moon rises (and back)",
+    fame = ["Ud", "Task 9 corrects a comment that disagrees with its own code",
             "Skeletons in the shape of each page's content", "fix: let Pomi start and run on iOS", "Revert"]
     for m in fame:
         t = when(commits, m)
