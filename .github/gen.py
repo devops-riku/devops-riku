@@ -398,6 +398,49 @@ def hours_chart(p, commits, phone=False):
     return svg(w, h, b)
 
 
+# ---------------------------------------------------------------- security report
+FINDINGS = [
+    ("CRITICAL", "red", "Admin panel at /admin, login admin:admin", "fixed"),
+    ("HIGH", "orange", "JWT signed with the secret 'secret'", "fixed"),
+    ("MEDIUM", "gold", "Access-Control-Allow-Origin: * (we trust everyone)", "fixed"),
+    ("LOW", "blue", "Stack trace leaks my sleep schedule", "won't fix"),
+    ("INFO", "mut", "Port 22 open. So is my calendar.", "accepted"),
+]
+
+
+def security(p, phone=False):
+    w = 420 if phone else 846
+    pad = 16 if phone else 24
+    rh = 62 if phone else 46
+    top = 60
+    h = top + rh * len(FINDINGS) + 48
+    orange = "#db6d28" if p["bg"] == "#0d1117" else "#bc4c00"
+    col = dict(red=p["red"], orange=orange, gold=p["gold"], blue=p["blue"], mut=p["mut"])
+    b = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{p["panel"]}" stroke="{p["line"]}"/>'
+    b += text(pad, 34, "Security posture", p["fg"], 17, 700)
+    b += text(w - pad, 34, "authorized test · my own app", p["mut"], 12 if phone else 13, 400, "end")
+    fixed = sum(1 for f in FINDINGS if f[3] == "fixed")
+    for i, (sev, c, msg, st) in enumerate(FINDINGS):
+        y = top + i * rh
+        b += f'<path d="M1 {y + .5}H{w - 1}" stroke="{p["line"]}"/>'
+        cc = col[c]
+        pw = len(sev) * 8.2 + 28
+        py = y + (12 if phone else 13)
+        b += (f'<rect x="{pad}" y="{py}" width="{pw:.1f}" height="21" rx="10.5" fill="{cc}" fill-opacity=".16" stroke="{cc}" stroke-opacity=".6"/>'
+              f'<circle cx="{pad + 10}" cy="{py + 10.5}" r="3" fill="{cc}"/>')
+        b += text(pad + 18, py + 15, sev, cc, 11, 700, extra=' letter-spacing=".6"')
+        sc = p["green"] if st == "fixed" else p["mut"]
+        mark = "✓ " if st == "fixed" else "– "
+        b += text(w - pad, py + 15, mark + st, sc, 13, 600, "end")
+        if phone:
+            b += text(pad, y + 52, msg if len(msg) <= 50 else msg[:47] + "...", p["fg"], 12.5, 400, mono=True)
+        else:
+            b += text(pad + 112, py + 15, msg, p["fg"], 13.5, 400, mono=True)
+    b += text(pad, h - 18, f"{fixed}/{len(FINDINGS)} fixed · 0 open criticals · scope signed before every scan",
+              p["mut"], 11.5 if phone else 12.5)
+    return svg(w, h, b)
+
+
 # ---------------------------------------------------------------- README
 def readme(s, commits):
     year = [c for c in commits if c[1].year == dt.datetime.now(TZ).year] or commits
@@ -410,13 +453,9 @@ def readme(s, commits):
                 f'<img src="./assets/{name}-light.svg{v}" width="{width}" alt="{esc(alt)}"></picture>')
 
     today = dt.datetime.now(TZ)
-    return f"""<div align="center">
-
-{pic("hero", 846, "Riku, Software Engineer III. DevSecOps, full-stack, AI tooling. Philippines, UTC+8. Status: all systems operational, except sleep.")}
+    return f"""{pic("hero", 846, "Riku, Software Engineer III. DevSecOps, full-stack, AI tooling. Philippines, UTC+8. Status: all systems operational, except sleep.")}
 
 {pic("metrics", 846, f"{n(s['total'])} contributions in the past year. Longest streak {s['streak']} days. {s['night']}% of commits after 8 PM. Busiest day: {s['best_day']['count']} contributions.")}
-
-</div>
 
 > [!NOTE]
 > **Scheduled maintenance:** this engineer goes offline roughly 6 AM to 1 PM (UTC+8). Deploys may continue anyway.
@@ -429,15 +468,7 @@ def readme(s, commits):
 
 {pic("hours", 846, "Commits by hour of day, " + str(today.year) + ". Most land between midnight and 6 AM, peak at " + hour12(max(range(24), key=lambda h: hc.get(h, 0))) + ". Quietest: 6 AM to noon.")}
 
-### Security posture
-
-| Severity | Finding (authorized test, my own app) | Status |
-|:--:|---|:--:|
-| 🔴 Critical | Admin panel at `/admin`, login `admin:admin` | ✅ fixed |
-| 🟠 High | JWT signed with the secret `secret` | ✅ fixed |
-| 🟡 Medium | `Access-Control-Allow-Origin: *` (we trust everyone here) | ✅ fixed |
-| 🔵 Low | Stack trace leaks my sleep schedule | 🙈 won't fix |
-| ⚪ Info | Port 22 open. So is my calendar. | 🤝 accepted |
+{pic("security", 846, "Security posture from an authorized test of my own app. Critical: admin panel with admin:admin, fixed. High: JWT signed with secret, fixed. Medium: CORS star, fixed. Low: stack trace leaks my sleep schedule, won't fix. Info: port 22 open, accepted.")}
 
 > [!IMPORTANT]
 > Every scan runs with written authorization and a signed scope. Pentesting without permission is just a crime with extra steps.
@@ -494,6 +525,7 @@ def main():
             (OUT / f"hero-{sfx}.svg").write_text(hero(p, s, phone), encoding="utf8")
             (OUT / f"metrics-{sfx}.svg").write_text(metrics(p, s, phone), encoding="utf8")
             (OUT / f"services-{sfx}.svg").write_text(services(p, commits, phone), encoding="utf8")
+            (OUT / f"security-{sfx}.svg").write_text(security(p, phone), encoding="utf8")
             (OUT / f"hours-{sfx}.svg").write_text(hours_chart(p, commits, phone), encoding="utf8")
     (ROOT / "README.md").write_text(readme(s, commits), encoding="utf8")
     print({k: v for k, v in s.items() if k not in ("repo", "best_day")})

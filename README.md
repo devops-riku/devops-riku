@@ -1,10 +1,6 @@
-<div align="center">
-
 <picture><source media="(max-width: 600px)" srcset="./assets/hero-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=26122300"><img src="./assets/hero-light.svg?v=26122300" width="846" alt="Riku, Software Engineer III. DevSecOps, full-stack, AI tooling. Philippines, UTC+8. Status: all systems operational, except sleep."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/metrics-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg?v=26122300"><img src="./assets/metrics-light.svg?v=26122300" width="846" alt="3,398 contributions in the past year. Longest streak 34 days. 55% of commits after 8 PM. Busiest day: 183 contributions."></picture>
-
-</div>
 
 > [!NOTE]
 > **Scheduled maintenance:** this engineer goes offline roughly 6 AM to 1 PM (UTC+8). Deploys may continue anyway.
@@ -17,15 +13,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="./assets/hours-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/hours-dark.svg?v=26122300"><img src="./assets/hours-light.svg?v=26122300" width="846" alt="Commits by hour of day, 2026. Most land between midnight and 6 AM, peak at 12 AM. Quietest: 6 AM to noon."></picture>
 
-### Security posture
-
-| Severity | Finding (authorized test, my own app) | Status |
-|:--:|---|:--:|
-| 🔴 Critical | Admin panel at `/admin`, login `admin:admin` | ✅ fixed |
-| 🟠 High | JWT signed with the secret `secret` | ✅ fixed |
-| 🟡 Medium | `Access-Control-Allow-Origin: *` (we trust everyone here) | ✅ fixed |
-| 🔵 Low | Stack trace leaks my sleep schedule | 🙈 won't fix |
-| ⚪ Info | Port 22 open. So is my calendar. | 🤝 accepted |
+<picture><source media="(max-width: 600px)" srcset="./assets/security-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/security-dark.svg?v=26122300"><img src="./assets/security-light.svg?v=26122300" width="846" alt="Security posture from an authorized test of my own app. Critical: admin panel with admin:admin, fixed. High: JWT signed with secret, fixed. Medium: CORS star, fixed. Low: stack trace leaks my sleep schedule, won&#x27;t fix. Info: port 22 open, accepted."></picture>
 
 > [!IMPORTANT]
 > Every scan runs with written authorization and a signed scope. Pentesting without permission is just a crime with extra steps.
