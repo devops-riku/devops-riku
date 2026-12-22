@@ -197,7 +197,7 @@ PROJECTS = [
          tag="Tasks, SLAs and reports, with an API for AI agents.",
          rows=[("does", "workspaces, SLAs, live workload"), ("agents", "MCP server + Claude Code plugin"),
                ("stack", "FastAPI · React · Postgres")],
-         foot="app: private · MCP + plugin: public →"),
+         foot="MCP + plugin: public →"),
     dict(key="prism", repo="PRISM", name="PRISM", link="https://github.com/devops-riku/PRISM",
          tag="Project Requirements & Intelligent Solution Mgmt.",
          rows=[("does", "requirements in, solution plan out"), ("vibe", "indigo and sand"),
@@ -217,30 +217,116 @@ PROJECTS = [
          tag="One admin console for many apps. sudo, but a UI.",
          rows=[("manages", "settings, secrets, users, tenants"), ("safety", "preview, history, one-click rollback"),
                ("stack", "TypeScript · Postgres · OIDC")],
-         foot="private repo · never holds your apps' tokens"),
+         foot="private repo · holds zero tokens"),
     dict(key="pomi", repo="pomi", name="Pomi", link=None,
-         tag="Pocket Money Intelligence. Finance app with feelings.",
+         tag="Pocket Money Intelligence. Finance, with feelings.",
          rows=[("tracks", "budgets, spending, savings"), ("chat", "her face follows her mood"),
                ("stack", "Flutter · Dart · iOS + Android")],
          foot="private repo · v1.1.0 shipped"),
 ]
 
 
+# Pixel icons, one per card. Keys: p pink, g green, y gold, f text, m muted, r/o/b rainbow,
+# a = animated (blinks), s = scanline row that sweeps down.
+ICONS = {
+    "taskqueue": ["gg.fffffffff",
+                  "gg.fffffffff",
+                  "............",
+                  "gg.ffffff...",
+                  "gg.ffffff...",
+                  "............",
+                  "aa.fffffffff",
+                  "aa.fffffffff"],
+    "prism": [".......p..........",
+             "......ppp.........",
+             ".....ppppp.....rrr",
+             "fff.ppppppp.rrr...",
+             "...ppppppppprooooo",
+             "..ppppppppppp.bbb.",
+             ".ppppppppppppp..bb",
+             "ppppppppppppppp..."],
+    "photobooth": ["...ffff.....a",
+                   "mmmffffmmmm.a",
+                   "m.........m..",
+                   "m...ppp...m..",
+                   "m..p...p..m..",
+                   "m..p.g.p..m..",
+                   "m..p...p..m..",
+                   "m...ppp...m..",
+                   "mmmmmmmmmmm.."],
+    "pomi": ["..yyyyy....a.",
+             ".y.....y..aaa",
+             "y...gg..y..a.",
+             "y..ggg..y....",
+             "y..gg...y....",
+             "y..g....y....",
+             ".y.....y.....",
+             "..yyyyy......"],
+    "kawaiiqr": ["ppp.g.ppp",
+                 "p.p.g.p.p",
+                 "ppp.g.ppp",
+                 "..g.gg.g.",
+                 "g.gg..g.g",
+                 ".g..g.gg.",
+                 "ppp.gg.g.",
+                 "p.p.g..gg",
+                 "ppp..g.g."],
+    "superuser": ["a.....a.....a",
+                 "p.....p.....p",
+                 "pp...ppp...pp",
+                 "ppp.ppppp.ppp",
+                 "ppppppppppppp",
+                 "ppgpppyppgppp",
+                 "ppppppppppppp",
+                 ".............",
+                 "fffffffffffff"],
+}
+
+
+def icon(p, key, right, top, cell=5.2):
+    grid = ICONS.get(key)
+    if not grid:
+        return ""
+    col = dict(p=p["pink"], g=p["green"], y=p["gold"], f=p["fg"], m=p["mut"], a=p["pink"],
+               r=p["red"], o=p["gold"], b="#58a6ff" if p["bg"] == "#0d1117" else "#0969da")
+    cols = max(len(r) for r in grid)
+    x0 = right - cols * cell
+    out, blink = "", ""
+    for ry, row in enumerate(grid):
+        for cx, ch in enumerate(row):
+            if ch == ".":
+                continue
+            r = f'<rect x="{x0 + cx * cell:.1f}" y="{top + ry * cell:.1f}" width="{cell - .8:.1f}" height="{cell - .8:.1f}" fill="{col[ch]}"/>'
+            if ch == "a":
+                blink += r
+            else:
+                out += r
+    if blink:
+        out += f'<g class="k">{blink}</g>'
+    if key == "kawaiiqr":
+        out += (f'<rect class="q" x="{x0 - 2:.1f}" y="{top:.1f}" width="{cols * cell + 4:.1f}" height="1.6" '
+                f'fill="{p["green"]}" opacity=".9"/>')
+    return out
+
+
 def card(p, s, pr):
-    w, h = 415, 196
+    w, h = 415, 214
     b = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{p["panel"]}" stroke="{p["line"]}"/>'
     b += f'<rect x="1" y="1" width="5" height="{h - 2}" rx="2" fill="{p["pink"]}"/>'
-    b += f'<text x="24" y="38" font-size="21" font-weight="800" fill="{p["fg"]}">{esc(pr["name"])}</text>'
+    b += f'<text x="24" y="42" font-size="21" font-weight="800" fill="{p["fg"]}">{esc(pr["name"])}</text>'
+    b += icon(p, pr["key"], w - 20, 14)
     cnt = s["repo"].get(pr["repo"], 0)
     label = f"{n(cnt)} commits" if cnt >= 10 else "fresh build"
-    b += f'<text x="{w - 20}" y="37" text-anchor="end" font-size="12.5" fill="{p["mut"]}">{label}</text>'
-    b += f'<text x="24" y="62" font-size="13" fill="{p["mut"]}">{esc(pr["tag"])}</text>'
+    b += f'<text x="24" y="80" font-size="13" fill="{p["mut"]}">{esc(pr["tag"])}</text>'
     for i, (k, v) in enumerate(pr["rows"]):
-        y = 96 + i * 24
+        y = 114 + i * 24
         b += seg(24, y, [(f"{k:<10}", p["pink"]), (v, p["fg"])], size=13.5)
     b += f'<path d="M20 {h - 36.5}H{w - 20}" stroke="{p["line"]}" stroke-dasharray="3 4"/>'
     b += f'<text x="24" y="{h - 14}" font-size="12.5" fill="{p["green"] if pr["link"] else p["mut"]}">{esc(pr["foot"])}</text>'
-    return svg(w, h, b)
+    b += f'<text x="{w - 20}" y="{h - 14}" text-anchor="end" font-size="12.5" fill="{p["mut"]}">{label}</text>'
+    style = (".k{animation:k 1.6s steps(1) infinite}@keyframes k{50%{opacity:.15}}"
+             ".q{animation:q 2.4s ease-in-out infinite alternate}@keyframes q{to{transform:translateY(45px)}}")
+    return svg(w, h, b, style)
 
 
 # ---------------------------------------------------------------- contribution graph
