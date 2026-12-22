@@ -1,26 +1,75 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="./assets/banner-dark-phone.svg?v=3"><source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=3"><img src="./assets/banner-light.svg?v=3" width="846" alt="cat /etc/role: SOFTWARE ENGINEER III. DevSecOps, Full-stack, AI tooling. Ships to prod, sleeps in staging. Ticker of real commit messages: Up, Update, Ud, Update docker-compose.yml, Update vite.config.ts, Add files via upload, Revert."></picture></p>
+<div align="center">
 
-<p align="center"><a href="https://github.com/devops-riku/task-queue-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/taskqueue-dark.svg?v=3"><img src="./assets/taskqueue-light.svg?v=3" width="415" alt="Task Queue. Tasks, SLAs and reports with an API for AI agents. MCP server and Claude Code plugin are public. Click to open."></picture></a><a href="https://github.com/devops-riku/PRISM"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prism-dark.svg?v=3"><img src="./assets/prism-light.svg?v=3" width="415" alt="PRISM. Project Requirements and Intelligent Solution Management. Public repo, click to open."></picture></a></p>
-<p align="center"><a href="https://github.com/devops-riku/web-photobooth"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/photobooth-dark.svg?v=3"><img src="./assets/photobooth-light.svg?v=3" width="415" alt="Wuby Photobooth. Event photobooth in the browser, built with Svelte. Public repo, click to open."></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pomi-dark.svg?v=3"><img src="./assets/pomi-light.svg?v=3" width="415" alt="Pomi. Pocket Money Intelligence, a Flutter finance app whose chat face follows her mood. Private repo."></picture></p>
+<picture><source media="(max-width: 600px)" srcset="./assets/hero-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=26122300"><img src="./assets/hero-light.svg?v=26122300" width="846" alt="Riku, Software Engineer III. DevSecOps, full-stack, AI tooling. Philippines, UTC+8. Status: all systems operational, except sleep."></picture>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/kawaiiqr-dark.svg?v=3"><img src="./assets/kawaiiqr-light.svg?v=3" width="415" alt="Kawaii QR. Multi-tenant QR code platform: static and dynamic QR codes, short links, scan analytics, custom domains. Private repo."></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/superuser-dark.svg?v=3"><img src="./assets/superuser-light.svg?v=3" width="415" alt="Super User. One admin console for many apps: settings with preview, history and rollback, secrets, users, tenants. Private repo."></picture></p>
-<p align="center"><picture><source media="(max-width: 600px)" srcset="./assets/graph-dark-phone.svg?v=3"><source media="(prefers-color-scheme: dark)" srcset="./assets/graph-dark.svg?v=3"><img src="./assets/graph-light.svg?v=3" width="846" alt="Contribution graph for the past year in pink, with total contributions, longest streak, days offline and busiest day."></picture></p>
+<picture><source media="(max-width: 600px)" srcset="./assets/metrics-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg?v=26122300"><img src="./assets/metrics-light.svg?v=26122300" width="846" alt="3,398 contributions in the past year. Longest streak 34 days. 55% of commits after 8 PM. Busiest day: 183 contributions."></picture>
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="./assets/terminal-dark-phone.svg?v=3"><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=3"><img src="./assets/terminal-light.svg?v=3" width="846" alt="A terminal. whoami: Riku, Software Engineer III, with a smug ASCII-art avatar. Focus: DevSecOps, full-stack, AI tools. Commit stats: most commits after 8 PM, peak hour midnight, 75 commits named Update, Up or Ud. Pentest report: admin:admin, a JWT signed with "secret", CORS star, all fixed; rules of engagement signed before every scan. Healthcheck: api 200 OK, tests passing (the ones that exist), on-call: me, sleep: scheduled maintenance, coffee: critical."></picture></p>
+</div>
 
-<details><summary><sub>do not expand. this is a production system.</sub></summary><br>
-<details><summary><sub>you have been warned. change ticket required.</sub></summary><br>
-<details><summary><sub>ok you skipped the CAB meeting</sub></summary><br>
-<details><summary><sub>prod is now down. thanks.</sub></summary><br>
+> [!NOTE]
+> **Scheduled maintenance:** this engineer goes offline roughly 6 AM to 1 PM (UTC+8). Deploys may continue anyway.
 
-```console
-$ git blame prod
-^a1b2c3d (riku 2026-12-23 00:00) Up
-$ git revert HEAD
-[main 9f8e7d6] Revert "Up"
-$ ./healthcheck --prod
-● api   200 OK
+### Services
+
+<picture><source media="(max-width: 600px)" srcset="./assets/services-dark-phone.svg?v=26122300"><source media="(prefers-color-scheme: dark)" srcset="./assets/services-dark.svg?v=26122300"><img src="./assets/services-light.svg?v=26122300" width="846" alt="Status of my projects with 90 days of activity bars: Task Queue, Kawaii QR, Pomi, Super User, PRISM and Wuby Photobooth."></picture>
+
+<sub>Public: [PRISM](https://github.com/devops-riku/PRISM) · [Wuby Photobooth](https://github.com/devops-riku/web-photobooth) · [Task Queue MCP](https://github.com/devops-riku/task-queue-mcp) · [Task Queue plugin](https://github.com/devops-riku/task-queue-plugin). The rest live behind a VPN and a strongly worded README.</sub>
+
+### When I commit
+
+```mermaid
+pie showData
+    title Commits by hour, 2026 (UTC+8)
+    "00-06  should be asleep" : 320
+    "06-12  coffee loading" : 134
+    "12-18  meetings" : 206
+    "18-24  actual work" : 299
 ```
 
-**Incident resolved.** Root cause: you. Postmortem: blameless (it was you). Waku waku.
-</details></details></details></details>
+### Security posture
+
+| Severity | Finding (authorized test, my own app) | Status |
+|:--:|---|:--:|
+| 🔴 Critical | Admin panel at `/admin`, login `admin:admin` | ✅ fixed |
+| 🟠 High | JWT signed with the secret `secret` | ✅ fixed |
+| 🟡 Medium | `Access-Control-Allow-Origin: *` (we trust everyone here) | ✅ fixed |
+| 🔵 Low | Stack trace leaks my sleep schedule | 🙈 won't fix |
+| ⚪ Info | Port 22 open. So is my calendar. | 🤝 accepted |
+
+> [!IMPORTANT]
+> Every scan runs with written authorization and a signed scope. Pentesting without permission is just a crime with extra steps.
+
+### Dependencies
+
+```jsonc
+{
+  "name": "riku",
+  "version": "3.0.0",                  // Software Engineer III
+  "dependencies": {
+    "python": "^3.12", "typescript": "^5", "dart": "^3", "rust": "^1",
+    "fastapi": "*", "react": "^19", "svelte": "*", "flutter": "*",
+    "docker": "*", "postgres": "^17", "redis": "^8", "nginx": "*"
+  },
+  "devDependencies": {
+    "coffee": "critical",               // do not remove
+    "sleep": "optional"                 // peer dependency, never installed
+  },
+  "scripts": {
+    "deploy": "git commit -m 'Up' && git push",   // 75 commits named "Update", "Up" or "Ud"
+    "test": "it works on my machine"
+  }
+}
+```
+
+### Changelog
+
+```diff
++ added    Kawaii QR: dynamic QR codes, scan analytics, custom domains
++ added    Super User: one admin console for every app
++ added    Task Queue MCP server and Claude Code plugin, open source
++ promoted Software Engineer III
+- removed  sleep schedule (deprecated, no replacement planned)
+- removed  fear of editing docker-compose.yml (23 edits and counting)
+```
+
+<div align="center"><sub>Status page generated by <a href=".github/gen.py">.github/gen.py</a> · last checked Dec 23, 2026 · Anya approves.</sub></div>
